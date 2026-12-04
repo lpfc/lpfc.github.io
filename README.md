@@ -26,27 +26,36 @@ cd hexo-src
 .\node_modules\.bin\hexo.cmd generate
 ```
 
-## 怎么发布
+## 怎么写（两种方式）
 
-### 方式一：本地一键发布（现在就能用，不需要改仓库设置）
+### 方式一：网页后台（推荐，不用开终端）
+
+打开 **https://lpfc.github.io/admin/**
+
+第一次要登录一次：
+1. 点「**使用访问令牌登录**」
+2. 按提示去 GitHub 生成一个 token（页面里有直达链接，权限已经预选好）
+3. 粘回来自动登录——之后这台浏览器会记住
+
+然后就是浏览器里新建文章、拖图上传、点 Publish。提交到 `hexo` 分支后，Actions 自动构建部署，1~2 分钟上线。
+
+### 方式二：本地写
 
 ```powershell
-# 在 hexo-src 目录里执行（..\publish.ps1 就是仓库根目录那个）
-powershell -ExecutionPolicy Bypass -File ..\publish.ps1 -Message "post: 文章标题"
+cd hexo-src
+.\node_modules\.bin\hexo.cmd new "文章标题"    # 新建文章
+.\node_modules\.bin\hexo.cmd server            # 本地预览 http://127.0.0.1:4000
+powershell -ExecutionPolicy Bypass -File ..\publish.ps1 -Message "post: 标题"   # 发布
 ```
 
-脚本会：构建 → 同步到 `_published-site`（main 分支工作区）→ commit → push。
-推完等 1~2 分钟，GitHub Pages 自动构建，刷新 https://lpfc.github.io/ 就能看到。
+`publish.ps1` 会：本地构建检查 → 提交 → 推送 → Actions 自动部署。
 
-> GitHub 直连有时会断，脚本会自动探测本地代理（7897/7890/10809/1080）再推。
+## 部署链路
 
-### 方式二：GitHub Actions 自动部署（需要一次设置）
-
-1. 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**
-2. 之后 `git push origin hexo`，Actions 会自动构建部署
-
-⚠️ 不要用 workflow 里的 `GITHUB_TOKEN` 直接推 main 来触发 Pages 构建——GitHub
-官方文档说明这种提交不会触发 Pages build。
+- 源码：`hexo` 分支
+- 构建：GitHub Actions（`.github/workflows/deploy.yml`，push 到 hexo 触发）
+- 发布：Pages artifact（Settings → Pages → Source = **GitHub Actions**）
+- `main` 分支是早期产物备份，已经不再被服务，可以不管
 
 ## 文章格式
 
@@ -67,4 +76,4 @@ tags:
 （这行之后的内容只在点进文章后显示，列表页只显示摘要）
 ```
 
-图片放 `source/images/`，引用写 `/images/xxx.png`。
+图片放 `source/img/`，引用写 `/img/xxx.png`；网页后台上传的图会自动进 `source/img/uploads/`。
