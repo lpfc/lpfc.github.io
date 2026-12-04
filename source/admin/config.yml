@@ -1,0 +1,80 @@
+backend:
+  name: github
+  repo: lpfc/lpfc.github.io
+  branch: hexo
+  # 单人写博客：登录页点 "Sign In with Token"，把 GitHub PAT 粘进去即可。
+  # （不用 OAuth App、不用额外服务；token 只存在本机浏览器里）
+
+# 界面语言
+locale: zh_Hans
+
+# 图片上传位置
+media_folder: source/img/uploads
+public_folder: /img/uploads
+
+# 编辑后直接提交（不建草稿分支）
+publish_mode: simple
+
+collections:
+  - name: posts
+    label: 文章
+    label_singular: 文章
+    folder: source/_posts
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "{{year}}/{{month}}/{{day}}/{{slug}}"
+    sortable_fields: [date, title]
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+      - label: 日期
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+        format: "YYYY-MM-DD HH:mm:ss"
+      - label: 分类
+        name: categories
+        widget: list
+        required: false
+        default: ["随笔"]
+      - label: 标签
+        name: tags
+        widget: list
+        required: false
+      - label: 正文
+        name: body
+        widget: markdown
+
+  - name: pages
+    label: 独立页面
+    label_singular: 页面
+    folder: source
+    filter:
+      field: layout
+      value: page
+    create: true
+    fields:
+      - label: 标题
+        name: title
+        widget: string
+      - label: 路径
+        name: path
+        widget: string
+        hint: 例如 about 会生成 /about/
+      - label: 日期
+        name: date
+        widget: datetime
+        date_format: "YYYY-MM-DD"
+        time_format: "HH:mm"
+        format: "YYYY-MM-DD HH:mm:ss"
+        required: false
+      - label: 布局
+        name: layout
+        widget: select
+        options: [page]
+        default: page
+      - label: 正文
+        name: body
+        widget: markdown

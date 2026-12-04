@@ -1,24 +1,19 @@
 name: Build and Deploy Hexo to GitHub Pages
 
-# 说明：
-# 这个 workflow 用「artifact + deploy-pages」方式部署，需要在仓库里做一次设置：
-#   Settings -> Pages -> Build and deployment -> Source 选 "GitHub Actions"
-# 如果暂时不想改设置，用根目录的 publish.ps1 本地发布即可（Pages 用 main 分支构建）。
-#
-# 注意：不要用 GITHUB_TOKEN 推送 main 来触发 Pages 构建 —— GitHub 官方文档明确说
-# 这种方式推的提交不会触发 Pages build，会出现 workflow 绿了但站点不更新。
+# 发布方式：源码在 hexo 分支，push 后自动构建并通过 GitHub Pages artifact 部署。
+# 仓库 Settings -> Pages -> Source 必须是 "GitHub Actions"。
+# 网页后台（Sveltia CMS）在 /admin/，它提交到 hexo 分支，提交即触发这里。
 
 on:
-  # 默认不自动跑：当前 Pages 的发布源是 main 分支（由 publish.ps1 本地发布）。
-  # 等把仓库 Settings -> Pages -> Source 改成 "GitHub Actions" 后，再把 push 打开。
+  push:
+    branches:
+      - hexo
   workflow_dispatch:
-    inputs:
-      note:
-        description: "部署说明（可选）"
-        required: false
 
 permissions:
   contents: read
+  pages: write
+  id-token: write
 
 concurrency:
   group: pages
