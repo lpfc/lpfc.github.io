@@ -26,15 +26,25 @@ cd hexo-src
 
 ## 怎么发布
 
-推送到 GitHub 的 `hexo` 分支即可，GitHub Actions 会自动构建并发布到 `main` 分支：
+### 方式一：本地一键发布（现在就能用，不需要改仓库设置）
 
 ```powershell
-git add -A
-git commit -m "post: 文章标题"
-git push origin hexo
+# 在 hexo-src 目录里执行（..\publish.ps1 就是仓库根目录那个）
+powershell -ExecutionPolicy Bypass -File ..\publish.ps1 -Message "post: 文章标题"
 ```
 
-Actions 跑完（约 1 分钟），刷新 https://lpfc.github.io/ 就能看到。
+脚本会：构建 → 同步到 `_published-site`（main 分支工作区）→ commit → push。
+推完等 1~2 分钟，GitHub Pages 自动构建，刷新 https://lpfc.github.io/ 就能看到。
+
+> GitHub 直连有时会断，脚本会自动探测本地代理（7897/7890/10809/1080）再推。
+
+### 方式二：GitHub Actions 自动部署（需要一次设置）
+
+1. 仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**
+2. 之后 `git push origin hexo`，Actions 会自动构建部署
+
+⚠️ 不要用 workflow 里的 `GITHUB_TOKEN` 直接推 main 来触发 Pages 构建——GitHub
+官方文档说明这种提交不会触发 Pages build。
 
 ## 文章格式
 
