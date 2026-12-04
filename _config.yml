@@ -96,7 +96,14 @@ ignore:
 # Extensions
 ## Plugins: https://hexo.io/plugins/
 ## Themes: https://hexo.io/themes/
-theme: cyanstyle
+theme: butterfly
+
+# Search（本地搜索，配合 hexo-generator-searchdb）
+search:
+  path: search.xml
+  field: post
+  content: true
+  format: html
 
 # Feed / Sitemap
 feed:

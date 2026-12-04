@@ -1,0 +1,154 @@
+# --------------------------------------
+# Butterfly 主题配置（站点：星夜潜行）
+# 文档：https://butterfly.js.org/
+# --------------------------------------
+
+# 导航
+nav:
+  logo:
+  display_title: true
+  display_post_title: true
+  fixed: false
+
+menu:
+  首页: / || fas fa-home
+  归档: /archives/ || fas fa-archive
+  分类: /categories/ || fas fa-folder-open
+  标签: /tags/ || fas fa-tags
+  关于: /about/ || fas fa-user
+
+social:
+  fab fa-github: https://github.com/lpfc || Github || '#24292e'
+
+# 图标、头像、封面
+favicon: /img/avatar.jpg
+
+avatar:
+  img: /img/avatar.jpg
+  effect: true
+
+disable_top_img: false
+default_top_img: /img/cover.jpg
+index_img: /img/cover.jpg
+archive_img: /img/cover.jpg
+
+# 首页副标题（打字机）
+subtitle:
+  enable: true
+  effect: true
+  typed_option:
+  source: false
+  sub:
+    - 慢一点，也往前走
+    - 写代码，也写点别的
+  count: 2
+
+# 深色模式
+darkmode:
+  enable: true
+  button: true
+  autoChangeMode: false
+
+# 主题色（沿用原来 cyanstyle 的青色）
+theme_color:
+  enable: true
+  main: "#51a5a8"
+  paginator: "#51a5a8"
+  button_hover: "#3f8b8e"
+  text_selection: "#51a5a8"
+  link_color: "#51a5a8"
+  toc_color: "#51a5a8"
+  blockquote_padding_color: "#51a5a8"
+  blockquote_background_color: "#e8f4f4"
+
+# 字数统计（主题内置，不用装插件）
+wordcount:
+  enable: true
+  post_wordcount: true
+  min2read: true
+  total_wordcount: true
+
+# 搜索
+search:
+  use: local_search
+  placeholder: 搜点什么…
+  local_search:
+    preload: false
+    top_n_per_article: 1
+    unescape: false
+    pagination:
+      enable: false
+      hitsPerPage: 8
+
+# 分享
+share:
+  use: sharejs
+  sharejs:
+    sites: wechat,weibo,qq,x,facebook
+
+# 评论
+comments:
+  use: Giscus
+  text: true
+  lazyload: false
+  count: false
+  card_post_count: false
+
+giscus:
+  repo: lpfc/lpfc.github.io
+  repo_id: R_kgDOH0ic6A
+  category_id: DIC_kwDOH0ic6M4DMnQQ
+  light_theme: light
+  dark_theme: dark
+  js:
+  option:
+    data-mapping: pathname
+    data-strict: '0'
+    data-reactions-enabled: '1'
+    data-input-position: top
+    data-lang: zh-CN
+
+# 侧边栏
+aside:
+  enable: true
+  hide: false
+  button: true
+  mobile: true
+  position: right
+  card_author:
+    enable: true
+    description: 写点代码，记点东西。
+    button:
+      enable: true
+      icon: fab fa-github
+      text: GitHub
+      link: https://github.com/lpfc
+  card_announcement:
+    enable: false
+    content:
+  card_recent_post:
+    enable: true
+    limit: 5
+    sort: date
+
+# 页脚
+footer:
+  owner:
+    enable: true
+    since: 2022
+  copyright:
+    enable: true
+    version: true
+  custom_text:
+
+# busuanzi 访问统计：服务不稳定且数字不准，关掉
+busuanzi:
+  site_uv: false
+  site_pv: false
+  page_pv: false
+
+# CDN：全部本地化，不依赖外部 CDN（国内更稳）
+CDN:
+  internal_provider: local
+  third_party_provider: local
+  version: true

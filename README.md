@@ -2,11 +2,13 @@
 
 这是 https://lpfc.github.io/ 的 Hexo 源码（`hexo` 分支）。
 
-- 主题：cyanstyle（原版主题，本地已适配 Hexo 8）
-- 站点配置：`_config.yml`（标题、作者、url 等）
-- 主题配置：`themes/cyanstyle/_config.yml`（菜单、侧栏组件）
+- 主题：**Butterfly 5.7.3**（npm 安装，配置在 `_config.butterfly.yml`）
+- 站点配置：`_config.yml`（标题、作者、url、本地搜索等）
 - 文章：`source/_posts/`
-- 独立页面：`source/about/index.md`
+- 独立页面：`source/about/`、`source/categories/`、`source/tags/`
+- 图片：`source/img/`（首页封面 `cover.jpg`、头像 `avatar.jpg`）
+- 评论：Giscus（GitHub Discussions），配置在 `_config.butterfly.yml` 的 `giscus:` 段
+- 旧主题存档：`themes/cyanstyle/`（已不用，留着备查）
 
 ## 本地怎么写
 
