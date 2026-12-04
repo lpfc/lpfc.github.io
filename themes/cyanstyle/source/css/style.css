@@ -2002,3 +2002,39 @@ img#wpstats {
 .entry-header .entry-title {
 	max-width: 82%;
 }
+
+/* ===== 窄屏修正：.site 的 padding 会把内容撑出视口 ===== */
+.site {
+	box-sizing: border-box;
+	overflow-x: hidden;
+}
+.entry-content {
+	overflow-wrap: break-word;
+	word-wrap: break-word;
+}
+.entry-content pre,
+.entry-content code {
+	max-width: 100%;
+	overflow-x: auto;
+}
+img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* ===== 手机端强制不横向溢出 ===== */
+@media screen and (max-width: 599px) {
+	html, body {
+		max-width: 100%;
+		overflow-x: hidden;
+	}
+	.site {
+		padding-left: 12px !important;
+		padding-right: 12px !important;
+	}
+	#main, #primary, #content, .site-content, .entry-content, .entry-header, .wrapper {
+		width: auto !important;
+		max-width: 100% !important;
+		box-sizing: border-box !important;
+	}
+}
