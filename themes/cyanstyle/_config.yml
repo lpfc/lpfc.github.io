@@ -1,0 +1,31 @@
+# Header
+menu:
+  首页: /
+  归档: /archives
+  关于: /about
+
+subtitle: 慢一点，也往前走
+
+# Content
+excerpt_link: 阅读全文
+prev: 上一篇
+next: 下一篇
+reply: 回复
+share: 分享
+fancybox: true
+
+# Sidebar
+widgets:
+- search
+- recent_posts
+- category
+- tagcloud
+
+# Miscellaneous
+google_analytics:
+duoshuo_shortname:
+rss: /atom.xml
+google_site_verification:
+baidu_site_verification:
+favicon: /css/images/favicon.ico
+music:
