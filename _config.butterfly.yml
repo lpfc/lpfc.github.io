@@ -32,6 +32,11 @@ default_top_img: /img/cover.jpg
 index_img: /img/cover.jpg
 archive_img: /img/cover.jpg
 
+# 自定义皮肤（POETIZE 风格）
+inject:
+  head:
+    - '<link rel="stylesheet" href="/css/custom.css">'
+
 # 首页副标题（打字机）
 subtitle:
   enable: true
@@ -52,13 +57,13 @@ darkmode:
 # 主题色（沿用原来 cyanstyle 的青色）
 theme_color:
   enable: true
-  main: "#51a5a8"
-  paginator: "#51a5a8"
-  button_hover: "#3f8b8e"
-  text_selection: "#51a5a8"
-  link_color: "#51a5a8"
-  toc_color: "#51a5a8"
-  blockquote_padding_color: "#51a5a8"
+  main: "#18b9a7"
+  paginator: "#18b9a7"
+  button_hover: "#12a091"
+  text_selection: "#18b9a7"
+  link_color: "#18b9a7"
+  toc_color: "#18b9a7"
+  blockquote_padding_color: "#18b9a7"
   blockquote_background_color: "#e8f4f4"
 
 # 字数统计（主题内置，不用装插件）
@@ -114,7 +119,7 @@ aside:
   hide: false
   button: true
   mobile: true
-  position: right
+  position: left
   card_author:
     enable: true
     description: 写点代码，记点东西。

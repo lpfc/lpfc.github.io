@@ -1,6 +1,7 @@
 ---
 title: 重新开始
 date: 2026-12-04 09:30:00
+cover: /img/cover.jpg
 categories:
   - 随笔
 tags:
