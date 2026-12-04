@@ -1969,3 +1969,36 @@ img#wpstats {
 		margin-left: 3.57142857rem;
 	}
 }
+/* ===== 2026 重启：自定义微调 ===== */
+.entry-header .comments-link {
+	float: right;
+	margin-top: 0.35em;
+	text-align: right;
+}
+.entry-header .comments-link a {
+	font-size: 13px;
+	color: #9aa;
+	text-decoration: none;
+}
+.entry-header .comments-link a:hover {
+	color: #5a7;
+}
+
+/* ===== 覆盖：分享贴右上 ===== */
+.entry-header {
+	position: relative;
+}
+.entry-header .comments-link {
+	position: absolute;
+	right: 0;
+	top: 0.15em;
+	float: none;
+	margin-top: 0;
+	text-align: right;
+}
+.entry-header .comments-link a {
+	color: #7a8b9a;
+}
+.entry-header .entry-title {
+	max-width: 82%;
+}
