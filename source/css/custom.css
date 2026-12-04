@@ -508,3 +508,41 @@ body {
   object-fit: cover;
   border-radius: 8px;
 }
+
+/* ============================================================
+   梅花飘落（纯 CSS，不依赖 canvas）
+   ============================================================ */
+.petal-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483000;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  display: block;
+  border-radius: 62% 8% 62% 62%;
+  will-change: transform;
+  animation-name: petal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(var(--sway), 50vh, 0) rotate(200deg);
+  }
+  100% {
+    transform: translate3d(0, 108vh, 0) rotate(400deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal-layer { display: none; }
+}

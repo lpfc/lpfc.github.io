@@ -36,6 +36,34 @@ archive_img: /img/cover.jpg
 inject:
   head:
     - '<link rel="stylesheet" href="/css/custom.css">'
+  bottom:
+    - |
+      <script>
+      (function () {
+        'use strict';
+        if (/(?:\?|&)nopetal=1/.test(window.location.search)) return;
+        try {
+          var colors = ['#ffc9d8', '#ffb6c9', '#ffdbe4', '#f8a9bd'];
+          var n = window.innerWidth < 768 ? 10 : 24;
+          var wrap = document.createElement('div');
+          wrap.className = 'petal-layer';
+          wrap.setAttribute('aria-hidden', 'true');
+          for (var i = 0; i < n; i++) {
+            var p = document.createElement('i');
+            p.className = 'petal';
+            p.style.left = (Math.random() * 100) + '%';
+            p.style.background = colors[i % colors.length];
+            p.style.width = p.style.height = (6 + Math.random() * 7) + 'px';
+            p.style.opacity = (0.55 + Math.random() * 0.4).toFixed(2);
+            p.style.animationDuration = (9 + Math.random() * 9) + 's';
+            p.style.animationDelay = (-Math.random() * 18) + 's';
+            p.style.setProperty('--sway', (Math.random() * 120 - 60) + 'px');
+            wrap.appendChild(p);
+          }
+          document.body.appendChild(wrap);
+        } catch (e) { /* 特效失败不影响页面 */ }
+      })();
+      </script>
 
 # 首页副标题（打字机）
 subtitle:
