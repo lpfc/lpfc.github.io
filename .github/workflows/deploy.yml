@@ -9,10 +9,13 @@ name: Build and Deploy Hexo to GitHub Pages
 # 这种方式推的提交不会触发 Pages build，会出现 workflow 绿了但站点不更新。
 
 on:
-  push:
-    branches:
-      - hexo
+  # 默认不自动跑：当前 Pages 的发布源是 main 分支（由 publish.ps1 本地发布）。
+  # 等把仓库 Settings -> Pages -> Source 改成 "GitHub Actions" 后，再把 push 打开。
   workflow_dispatch:
+    inputs:
+      note:
+        description: "部署说明（可选）"
+        required: false
 
 permissions:
   contents: read
