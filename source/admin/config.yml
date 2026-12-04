@@ -2,7 +2,9 @@ backend:
   name: github
   repo: lpfc/lpfc.github.io
   branch: hexo
-  # 单人写博客：登录页点 "Sign In with Token"，把 GitHub PAT 粘进去即可。
+  # 只用令牌登录（OAuth 需要额外部署服务，单人写博客用不上）
+  auth_methods: [token]
+  # 登录页点 "使用访问令牌登录"，把 GitHub PAT 粘进去即可。
   # （不用 OAuth App、不用额外服务；token 只存在本机浏览器里）
 
 # 界面语言
